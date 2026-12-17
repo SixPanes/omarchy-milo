@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "sixpanes.milo",
+  "name": "Milo",
+  "version": "1.0.0",
+  "author": "sixpanes",
+  "description": "SixPanes Milo voice-desktop copilot status, controls & model picker",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Milo",
+    "description": "Toggle Milo pill (left-click) or open controls & model picker (right-click)",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

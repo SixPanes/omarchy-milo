@@ -9,3 +9,5 @@ build/
 *.jsonl
 !tests/eval_core_40.jsonl
 dev/
+.codegraph/
+.codetree/

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Milo Voice Copilot
+GenericName=Voice-Desktop Copilot
+Comment=Local full-duplex voice-desktop copilot and transparent Wayland HUD
+Exec=omarchy-milo toggle
+Icon=omarchy-milo
+Terminal=false
+Categories=Utility;Audio;
+Keywords=voice;assistant;copilot;wayland;hyprland;
+StartupNotify=false

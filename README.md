@@ -4,9 +4,9 @@
 
 > **Pre-1.0 Alpha (`v0.1.0`):** CLI flags, local socket paths, and HTTP JSON schemas are actively evolving and may change before `v1.0.0`.
 
-![Milo — Fast. Local. Loyal.](docs/assets/milo-hero.jpg)
+![Milo — Local. Loyal. Mine.](docs/assets/milo-hero.jpg)
 
-<sub>Papercraft artwork · animated previews: [`milo-hero.webm`](docs/assets/milo-hero.webm) · [`milo-pillars.webm`](docs/assets/milo-pillars.webm) · app icon: [`milo-icon.png`](docs/assets/milo-icon.png)</sub>
+<sub>Low-poly terrier artwork · app icon: [`milo-icon.png`](docs/assets/milo-icon.png) · top-bar glyph: [`milo-puppy-mono.svg`](docs/assets/milo-puppy-mono.svg)</sub>
 
 Milo is built in the spirit of Tintin's **Milou** (*Snowy*) — a loyal, quick-footed companion who stays right by your side on the desktop:
 
@@ -37,6 +37,8 @@ milo up          # or: milo up --auto-download
 milo toggle      # open the bottom floating pill (recommended bind: ALT+SPACE)
 ```
 
+> **Tip:** Press `ALT+SPACE` or say `"Milo help"` anytime for the on-screen command guide (`milo help` or the `?` button also pins it cleanly).
+
 ### Stage 2 — Full-Duplex Voice & Pluggable TTS
 
 Configure OpenAI-compatible TTS (e.g. local Phonon35M on `:8888/v1`), offline `piper`, or `espeak-ng` fallback:
@@ -64,8 +66,8 @@ milo cu on
 
 | Hardware Profile | Backend | Default Model | Throughput | Notes |
 | --- | --- | --- | --- | --- |
-| **16 GB Laptop (Intel Iris Xe / AMD iGPU)** | Vulkan (`-ngl 99 -fa on`) | `qwen3.5-0.8b` (Q4_K_M) | **~45 t/s** | Default target; optional `lfm3-omni-2b` (`~23 t/s`) |
-| **Discrete GPU (8+ GB VRAM)** | Vulkan / CUDA | `qwen3.5-0.8b` / `lfm3-omni-2b` | 50–120+ t/s | Hot-swap live with `milo model <id>` |
+| **16 GB Laptop (Intel Iris Xe / AMD iGPU)** | Vulkan (`-ngl 99 -fa on`) | `qwen3.5-0.8b` (Q4_K_M) | **~45 t/s** | Default target; optional `lfm3-omni-2b` (`~23 t/s`) or `qwen3.5-4b` |
+| **Discrete GPU (8+ GB VRAM)** | Vulkan / CUDA | `qwen3-vl-8b` / `qwen3.5-9b` / `qwen3.5-4b` | Desktop GPU | Download with `milo setup model <id>` and hot-swap via `milo model <id>` |
 | **8 GB Constrained Laptop / No iGPU** | CPU fallback | `qwen3.5-0.8b` (Q4_K_M) | ~12–18 t/s | Flagged by `milo doctor`; keep `0.8B` (avoid `2B+`) |
 
 *Audio & Vision runtime footprint stays ultra-light: Silero VAD v5 ONNX runs on CPU with zero PyTorch (`~0.09 ms` per 32 ms frame), and Whisper shares `~/.local/share/voxtype/models/ggml-base.en.bin` if already present.*
@@ -129,7 +131,7 @@ milo uninstall
 
 ## Security & Privacy Model
 
-- **Locked Runtime Transport:** Unix event socket (`events.sock`, `0600`) and per-session bearer token (`token`, `0600`) live inside `$XDG_RUNTIME_DIR/milo` (`0700`). Every mutating `POST` on `127.0.0.1:41110` requires `Authorization: Bearer <token>` (`401`), and cross-origin browser requests (`Origin` header) are rejected with `403`.
+- **Locked Runtime Transport & Secret Hygiene:** Unix event socket (`events.sock`, `0600`), per-session bearer token (`token`, `0600`) inside `$XDG_RUNTIME_DIR/milo` (`0700`), and saved preferences/API keys (`~/.local/state/milo/prefs.json`, `0600`) stay user-private (`GET /status` & `/events` bind to `127.0.0.1` by default and never echo stored API keys). Every mutating `POST` on `127.0.0.1:41110` requires `Authorization: Bearer <token>` (`401`), and cross-origin browser requests (`Origin` header) are rejected with `403`.
 - **HTML Card Sanitizer:** `milo hud html` strips `<script>`, `<iframe>`, `<object>`, `on*=` handlers, `javascript:` URIs, and remote `http(s)://` image/source fetches.
 - **Tiered Desktop Policy (`Green` / `Yellow` / `Red`):**
   - `Green`: workspace switching, app launch, focus, volume/brightness/media, weather, HUD notes, GUI calculation typing.

@@ -1,0 +1,15 @@
+[Unit]
+Description=Milo Voice-Desktop Copilot & Transparent Wayland HUD
+After=graphical-session.target pipewire.service
+PartOf=milo.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/env milo up
+ExecStop=/usr/bin/env milo down
+TimeoutStartSec=90
+TimeoutStopSec=20
+
+[Install]
+WantedBy=milo.target

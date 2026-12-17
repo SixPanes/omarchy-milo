@@ -1,0 +1,37 @@
+// Optional Omarchy menu snippet (~/.config/omarchy/extensions/omarchy-menu.jsonc)
+// Adds a Milo submenu under Super+Space with Toggle, Doctor, and Logs actions.
+{
+  "menus": {
+    "main": {
+      "items": [
+        {
+          "label": "Milo",
+          "icon": "󰚩",
+          "submenu": "milo"
+        }
+      ]
+    },
+    "milo": {
+      "title": "Milo",
+      "items": [
+        {
+          "label": "Toggle",
+          "icon": "󰐊",
+          "command": "milo toggle"
+        },
+        {
+          "label": "Doctor",
+          "icon": "󰓙",
+          "terminal": true,
+          "command": "milo doctor"
+        },
+        {
+          "label": "Logs",
+          "icon": "󰌱",
+          "terminal": true,
+          "command": "journalctl --user -u milo -f"
+        }
+      ]
+    }
+  }
+}

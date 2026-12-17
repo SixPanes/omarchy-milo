@@ -1,0 +1,7 @@
+[Unit]
+Description=Milo Local Voice-Desktop Copilot Target
+After=graphical-session.target pipewire.service
+Wants=milo.service
+
+[Install]
+WantedBy=graphical-session.target

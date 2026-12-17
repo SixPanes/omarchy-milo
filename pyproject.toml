@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "milo"
+version = "0.1.0"
+description = "Local full-duplex voice-desktop copilot and transparent Wayland HUD for Hyprland/Omarchy"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.10.0",
+    "huggingface-hub>=0.26.0",
+    "numpy>=1.26.0",
+    "onnxruntime>=1.32.0",
+    "pywhispercpp>=1.5.0",
+]
+
+[project.scripts]
+milo = "milo.cli:main"
+omarchy-milo = "milo.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["milo"]
